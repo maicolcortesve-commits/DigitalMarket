@@ -1,0 +1,227 @@
+[
+  {
+    "id": 1,
+    "category": "Granos",
+    "name": "Arroz 1kg",
+    "price": 3200,
+    "stock": 117,
+    "image": "/images/arroz.jpg",
+    "description": "Arroz blanco tipo 1, paquete 1kg."
+  },
+  {
+    "id": 2,
+    "category": "Granos",
+    "name": "Frijoles Roja 500g",
+    "price": 4500,
+    "stock": 80,
+    "image": "/images/frijoles.jpg",
+    "description": "Frijoles rojos de calidad, 500 gramos."
+  },
+  {
+    "id": 3,
+    "category": "Aceites",
+    "name": "Aceite 900ml",
+    "price": 9500,
+    "stock": 57,
+    "image": "/images/aceite.jpg",
+    "description": "Aceite vegetal, botella 900ml."
+  },
+  {
+    "id": 4,
+    "category": "Lácteos",
+    "name": "Leche 1L",
+    "price": 3800,
+    "stock": 89,
+    "image": "/images/leche.jpg",
+    "description": "Leche entera UHT 1 litro."
+  },
+  {
+    "id": 5,
+    "category": "Panadería",
+    "name": "Pan Familiar",
+    "price": 4200,
+    "stock": 40,
+    "image": "/images/pan.jpg",
+    "description": "Pan de molde, paquete familiar."
+  },
+  {
+    "id": 6,
+    "category": "Huevos",
+    "name": "Huevos x12",
+    "price": 8200,
+    "stock": 139,
+    "image": "/images/huevos.jpg",
+    "description": "Huevos frescos talla M, docena."
+  },
+  {
+    "id": 7,
+    "category": "Bebidas",
+    "name": "Jugo de Naranja 1L",
+    "price": 5500,
+    "stock": 70,
+    "image": "/images/naranja.jpg",
+    "description": "Jugo natural de naranja, 1 litro."
+  },
+  {
+    "id": 8,
+    "category": "Frutas",
+    "name": "Manzana xKg",
+    "price": 5200,
+    "stock": 50,
+    "image": "/images/manzana.jpg",
+    "description": "Manzana fresca por kilogramo."
+  },
+  {
+    "id": 9,
+    "category": "Verduras",
+    "name": "Papa xKg",
+    "price": 2600,
+    "stock": 65,
+    "image": "/images/papa.jpg",
+    "description": "Papa criolla por kilogramo."
+  },
+  {
+    "id": 10,
+    "category": "Limpieza",
+    "name": "Detergente 1L",
+    "price": 7800,
+    "stock": 55,
+    "image": "/images/detergente.jpg",
+    "description": "Detergente líquido para ropa, 1 litro."
+  },
+  {
+    "id": 11,
+    "category": "Aseo",
+    "name": "Champú 400ml",
+    "price": 9400,
+    "stock": 48,
+    "image": "/images/Champu.jpg",
+    "description": "Champú nutritivo 400ml."
+  },
+  {
+    "id": 12,
+    "category": "Snacks",
+    "name": "Papas Fritas 120g",
+    "price": 3200,
+    "stock": 110,
+    "image": "/images/papa.jpg",
+    "description": "Snack crujiente, 120 gramos."
+  },
+  {
+    "id": 13,
+    "category": "Bebidas",
+    "name": "Café Molido 250g",
+    "price": 12500,
+    "stock": 35,
+    "image": "/images/Cafe_molido.jpg",
+    "description": "Café molido 100% arábica, 250g."
+  },
+  {
+    "id": 14,
+    "category": "Panadería",
+    "name": "Bollo de Queso",
+    "price": 800,
+    "stock": 200,
+    "image": "/images/queso.jpg",
+    "description": "Bollo tradicional con queso."
+  },
+  {
+    "id": 15,
+    "category": "Frutas",
+    "name": "Banano xKg",
+    "price": 2400,
+    "stock": 85,
+    "image": "/images/banano.jpg",
+    "description": "Banano fresco por kilogramo."
+  },
+  {
+    "id": 16,
+    "category": "Lácteos",
+    "name": "Yogurt 125g",
+    "price": 1900,
+    "stock": 120,
+    "image": "/images/yogurt.jpg",
+    "description": "Yogurt natural individual."
+  },
+  {
+    "id": 17,
+    "category": "Limpieza",
+    "name": "Cloro 1L",
+    "price": 3500,
+    "stock": 90,
+    "image": "/images/cloro.jpg",
+    "description": "Cloro para limpieza doméstica, 1 litro."
+  },
+  {
+    "id": 18,
+    "category": "Aseo",
+    "name": "Papel Higiénico x4",
+    "price": 5200,
+    "stock": 95,
+    "image": "/images/Papel_higienico.jpg",
+    "description": "Rollos de papel higiénico, pack x4."
+  },
+  {
+    "id": 19,
+    "category": "Snacks",
+    "name": "Galletas 200g",
+    "price": 4200,
+    "stock": 130,
+    "image": "/images/galletas.jpg",
+    "description": "Galletas dulces, 200 gramos."
+  },
+  {
+    "id": 20,
+    "category": "Bebidas",
+    "name": "Refresco 2L",
+    "price": 7200,
+    "stock": 60,
+    "image": "/images/Gaseosa.jpg",
+    "description": "Bebida gaseosa, botella 2 litros."
+  },
+  {
+    "id": 21,
+    "category": "Verduras",
+    "name": "Tomate xKg",
+    "price": 3800,
+    "stock": 74,
+    "image": "/images/tomate.jpg",
+    "description": "Tomate fresco por kilogramo."
+  },
+  {
+    "id": 22,
+    "category": "Carnes",
+    "name": "Pollo Entero 1.5kg",
+    "price": 18500,
+    "stock": 30,
+    "image": "/images/pollo.jpg",
+    "description": "Pollo fresco entero, 1.5 kg aprox."
+  },
+  {
+    "id": 23,
+    "category": "Lácteos",
+    "name": "Queso Fresco 250g",
+    "price": 9200,
+    "stock": 44,
+    "image": "/images/queso.jpg",
+    "description": "Queso fresco en porción 250g."
+  },
+  {
+    "id": 24,
+    "category": "Congelados",
+    "name": "Helado 1L",
+    "price": 14500,
+    "stock": 28,
+    "image": "/images/helado.jpg",
+    "description": "Helado sabor vainilla, 1 litro."
+  },
+  {
+    "id": 25,
+    "category": "Aseo",
+    "name": "Jabón Líquido 500ml",
+    "price": 7600,
+    "stock": 50,
+    "image": "/images/jabon_liquido.jpg",
+    "description": "Jabón líquido para manos, 500ml."
+  }
+]

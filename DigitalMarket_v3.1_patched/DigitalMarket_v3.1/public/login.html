@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Login - DigitalMarket v3</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" /></head>
+<body class="auth-page">
+  <div class="auth-card">
+    <h2>Acceder / Registrarse</h2>
+    <div id="auth-forms">
+      <div id="login-form" class="mb-3">
+        <h5>Iniciar sesión</h5>
+        <label>Email: <input id="login-email" type="email" class="form-control" /></label>
+        <label>Password: <input id="login-password" type="password" class="form-control" /></label>
+        <button id="btn-do-login" class="btn btn-success mt-2">Ingresar</button>
+      </div>
+      <hr/>
+      <div id="register-form">
+        <h5>Registrarse</h5>
+        <label>Nombre: <input id="reg-name" type="text" class="form-control" /></label>
+        <label>Email: <input id="reg-email" type="email" class="form-control" /></label>
+        <label>Password: <input id="reg-password" type="password" class="form-control" /></label>
+        <button id="btn-do-register" class="btn btn-outline-success mt-2">Crear cuenta</button>
+      </div>
+    </div>
+    <div id="auth-msg" class="msg"></div>
+    <a href="/" class="link">Volver al catálogo</a>
+  </div>
+  <script src="auth.js"></script>
+</body>
+</html>

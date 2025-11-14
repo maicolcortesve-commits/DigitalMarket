@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pagar - DigitalMarket (Simulación)</title>
+
+  <style>
+    :root{
+      --bg: #f6fff6;
+      --card: #ffffff;
+      --accent: #6fcf97; /* verde pastel */
+      --accent-dark: #3aa76a;
+      --muted: #6b7280;
+      --shadow: 0 6px 20px rgba(15,23,42,0.06);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #f3fff5 0%, #f0fff9 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:24px;
+      align-items:start;
+    }
+
+    .panel{
+      background:var(--card);
+      border-radius:12px;
+      padding:20px;
+      box-shadow:var(--shadow);
+    }
+
+    header h1{
+      margin:0 0 8px 0;
+      font-size:20px;
+    }
+    header p{ margin:0; color:var(--muted); font-size:14px }
+
+    form .field{
+      margin-top:14px;
+    }
+    label{ display:block; font-size:13px; color:#374151; margin-bottom:6px }
+    input[type="text"], input[type="email"], input[type="tel"], select{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #e6e6e6;
+      border-radius:8px;
+      font-size:14px;
+      background:#fbfffb;
+    }
+
+    .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    .actions{ display:flex; gap:12px; margin-top:16px; align-items:center }
+
+    .btn{
+      background:var(--accent);
+      border:none;
+      color:#fff;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(111,207,151,0.18);
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--accent-dark);
+      border:1px solid #d9f0df;
+      font-weight:600;
+    }
+    .btn:disabled{ opacity:0.6; cursor:not-allowed }
+
+    /* resumen lateral */
+    .summary{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .product{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .product img{
+      width:60px; height:60px; object-fit:cover; border-radius:8px;
+      background:#f0f0f0;
+    }
+    .muted{ color:var(--muted); font-size:13px }
+    .total{
+      margin-top:8px;
+      display:flex; justify-content:space-between; font-weight:700; font-size:18px;
+    }
+
+    /* pasos / estados */
+    .hidden{ display:none }
+    .center{
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    }
+    .loader{
+      width:64px; height:64px; border-radius:50%; border:6px solid #e6f7ee; border-top-color:var(--accent-dark);
+      animation:spin 1s linear infinite;
+      margin-bottom:6px;
+    }
+    @keyframes spin{ to{ transform:rotate(360deg) } }
+
+    .success-title{ color:var(--accent-dark); font-size:20px; font-weight:700 }
+    footer p{ font-size:12px; color:var(--muted); margin-top:14px; text-align:center }
+
+    @media (max-width:960px){
+      .wrap{ grid-template-columns: 1fr; padding-bottom:20px }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- FORMULARIO -->
+    <div class="panel" id="panel-form">
+      <header>
+        <h1>Pago seguro — DigitalMarket</h1>
+        <p>Completa tus datos para procesar el pago. (Simulación)</p>
+      </header>
+
+      <form id="checkoutForm" novalidate>
+        <div class="field">
+          <label>Nombre</label>
+          <input type="text" id="nombre" placeholder="Juan" required>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>Apellidos</label>
+            <input type="text" id="apellidos" placeholder="Pérez" required>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="email" placeholder="correo@ejemplo.com" required>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>Teléfono</label>
+            <input type="tel" id="telefono" placeholder="+57 300 000 0000" required>
+          </div>
+          <div class="field">
+            <label>Dirección</label>
+            <input type="text" id="direccion" placeholder="Calle 123 #45-67" required>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>Ciudad</label>
+            <input type="text" id="ciudad" placeholder="Bogotá" required>
+          </div>
+          <div class="field">
+            <label>País</label>
+            <select id="pais" required>
+              <option value="">Selecciona</option>
+              <option value="CO">Colombia</option>
+              <option value="MX">México</option>
+              <option value="ES">España</option>
+              <option value="US">Estados Unidos</option>
+            </select>
+          </div>
+        </div>
+
+        <hr style="margin:18px 0;border:none;border-top:1px solid #f0f0f0" />
+
+        <div>
+          <label>Número de tarjeta</label>
+          <input type="text" id="tarjeta" maxlength="19" placeholder="4242 4242 4242 4242" required>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label>Expiración (MM/AA)</label>
+            <input type="text" id="exp" maxlength="5" placeholder="08/26" required>
+          </div>
+          <div class="field">
+            <label>CVV</label>
+            <input type="text" id="cvv" maxlength="4" placeholder="123" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Monto a pagar (COP)</label>
+          <input type="text" id="monto" value="45000" required>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label style="display:flex;gap:8px;align-items:center">
+            <input type="checkbox" id="terms" style="width:16px;height:16px">
+            <span class="muted" style="margin-left:6px">Acepto los términos y condiciones (simulación)</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="payBtn" type="button">Pagar ahora</button>
+          <button class="btn secondary" id="previewBtn" type="button">Ver resumen</button>
+        </div>
+      </form>
+
+      <footer>
+        <p>Esta página no procesa pagos reales. Para aceptar pagos online integra una pasarela (Stripe, PayU, MercadoPago).</p>
+      </footer>
+    </div>
+
+    <!-- RESUMEN / LATERAL -->
+    <aside class="panel summary">
+      <div>
+        <strong>Resumen de la orden</strong>
+        <p class="muted" style="margin:6px 0 0 0">Artículos seleccionados</p>
+      </div>
+
+      <div id="itemsList">
+        <!-- ejemplo de productos (ajusta a tu tienda) -->
+        <div class="product">
+          <img src="img/arroz.jpg" alt="Arroz" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><rect width=%2260%22 height=%2260%22 fill=%22%23f3f8f4%22 /><text x=%2230%22 y=%2234%22 font-size=%2210%22 text-anchor=%22middle%22 fill=%22%236b7280%22>Imagen</text></svg>'">
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:700">Arroz 1kg</div>
+                <div class="muted" style="font-size:12px">Presentación: bolsa</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:700">COP 25.000</div>
+                <div class="muted" style="font-size:12px">Cantidad: 1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product">
+          <img src="img/aceite.jpg" alt="Aceite" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><rect width=%2260%22 height=%2260%22 fill=%22%23f3f8f4%22 /><text x=%2230%22 y=%2234%22 font-size=%2210%22 text-anchor=%22middle%22 fill=%22%236b7280%22>Imagen</text></svg>'">
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:700">Aceite 900ml</div>
+                <div class="muted" style="font-size:12px">Presentación: botella</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-weight:700">COP 20.000</div>
+                <div class="muted" style="font-size:12px">Cantidad: 1</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="total">
+        <div class="muted">Total</div>
+        <div id="totalAmount">COP 45.000</div>
+      </div>
+
+      <div style="margin-top:8px;">
+        <button class="btn" id="checkoutPreview">Continuar al pago</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODALES / ESTADOS -->
+  <div id="overlay" class="panel hidden" style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:500px;z-index:60;">
+    <!-- Contenido dinámico -->
+    <div id="stepContent" class="center" style="padding:18px"></div>
+  </div>
+
+<script>
+  // Helpers
+  const $ = id => document.getElementById(id);
+
+  // form elements
+  const payBtn = $('payBtn');
+  const previewBtn = $('previewBtn');
+  const checkoutPreview = $('checkoutPreview');
+  const overlay = $('overlay');
+  const stepContent = $('stepContent');
+  const form = $('checkoutForm');
+
+  function formatCard(value){
+    return value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim();
+  }
+
+  // máscaras simples
+  $('tarjeta').addEventListener('input', e => {
+    e.target.value = formatCard(e.target.value);
+  });
+  $('exp').addEventListener('input', e => {
+    let v = e.target.value.replace(/\D/g,'');
+    if(v.length>=3) v = v.slice(0,2) + '/' + v.slice(2,4);
+    e.target.value = v;
+  });
+  $('cvv').addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/\D/g,'').slice(0,4);
+  });
+
+  function validarFormulario(){
+    // validación simple
+    const required = ['nombre','apellidos','email','telefono','direccion','ciudad','pais','tarjeta','exp','cvv','monto'];
+    for(let id of required){
+      const el = $(id);
+      if(!el || !el.value.trim()) return {ok:false, missing:id};
+    }
+    if(!$('terms').checked) return {ok:false, missing:'terms'};
+    // email básico:
+    const re = /\S+@\S+\.\S+/;
+    if(!re.test($('email').value.trim())) return {ok:false, missing:'email-format'};
+    return {ok:true};
+  }
+
+  function openOverlay(html){
+    stepContent.innerHTML = html;
+    overlay.classList.remove('hidden');
+  }
+  function closeOverlay(){
+    overlay.classList.add('hidden');
+    stepContent.innerHTML = '';
+  }
+
+  // botón "Ver resumen"
+  previewBtn.addEventListener('click', () => {
+    const v = validarFormulario();
+    if(!v.ok){
+      alert('Por favor completa todos los campos antes de ver el resumen.');
+      return;
+    }
+    const html = `
+      <div style="width:100%">
+        <h3 style="margin:0 0 8px 0">Resumen de pago</h3>
+        <p class="muted">Confirma que los datos y el monto están correctos.</p>
+        <div style="margin-top:12px">
+          <strong>Nombre:</strong> ${$('nombre').value} ${$('apellidos').value}<br>
+          <strong>Email:</strong> ${$('email').value}<br>
+          <strong>Dirección:</strong> ${$('direccion').value}, ${$('ciudad').value} (${$('pais').value})<br>
+          <strong>Monto:</strong> COP ${$('monto').value}<br>
+          <strong>Tarjeta:</strong> **** **** **** ${$('tarjeta').value.replace(/\s/g,'').slice(-4)}
+        </div>
+        <div style="display:flex;gap:10px;margin-top:14px;justify-content:flex-end">
+          <button class="btn secondary" onclick="closeOverlay()">Cerrar</button>
+          <button class="btn" onclick="confirmPay()">Confirmar y pagar</button>
+        </div>
+      </div>
+    `;
+    openOverlay(html);
+  });
+
+  // checkout desde lateral
+  checkoutPreview.addEventListener('click', () => {
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  // función principal de pago (simulado)
+  function confirmPay(){
+    closeOverlay();
+    const v = validarFormulario();
+    if(!v.ok){ alert('Faltan datos, completa todo.'); return; }
+
+    // mostrar loader
+    const loaderHtml = `
+      <div class="center" style="padding:18px">
+        <div class="loader"></div>
+        <div class="muted">Procesando pago...</div>
+      </div>
+    `;
+    openOverlay(loaderHtml);
+
+    // simulación de procesamiento (2s)
+    setTimeout(() => {
+      // mostrar pantalla de éxito
+      const successHtml = `
+        <div class="center" style="padding:18px">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="11" stroke="#dff7ea" stroke-width="2" fill="#ecfff2"></circle>
+            <path d="M7 12l3 3 7-7" stroke="#2f9a66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <div class="success-title">¡Gracias por tu compra!</div>
+          <div class="muted" style="text-align:center">Hemos recibido tu pago de <strong>COP ${$('monto').value}</strong>. En breve recibirás un correo con el comprobante (simulación).</div>
+
+          <div style="display:flex;gap:10px;margin-top:16px">
+            <button class="btn" id="goShop">Volver a la tienda</button>
+            <button class="btn secondary" id="newOrder">Nueva compra</button>
+          </div>
+        </div>
+      `;
+      openOverlay(successHtml);
+
+      // botones
+      $('goShop').addEventListener('click', () => {
+        // redirige a la página del comercio (cambia si tu index tiene otra ruta)
+        window.location.href = 'index.html';
+      });
+      $('newOrder').addEventListener('click', () => {
+        closeOverlay();
+        form.reset();
+      });
+
+    }, 2000);
+  }
+
+  // pago directo con botón "Pagar ahora"
+  payBtn.addEventListener('click', () => {
+    const v = validarFormulario();
+    if(!v.ok){
+      alert('Completa correctamente todos los campos y acepta los términos.');
+      return;
+    }
+    confirmPay();
+  });
+
+  // cerrar overlay si se da clic fuera
+  overlay.addEventListener('click', (e) => {
+    if(e.target === overlay) closeOverlay();
+  });
+
+</script>
+</body>
+</html>

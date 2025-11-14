@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DigitalMarket v3 - Menta Pastel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light topbar">
+    <div class="container-fluid">
+      <a class="navbar-brand brand" href="/"><h1>DigitalMarket</h1><small>Supermercado virtual</small></a>
+      <div class="d-flex align-items-center gap-2">
+        <input id="search" class="form-control me-2" placeholder="Buscar productos..." />
+        <select id="category-filter" class="form-select me-2"><option value="">Todas</option></select>
+        <button id="btn-login" class="btn btn-outline-success">Iniciar sesión</button>
+        <div id="user-info" class="user d-none">Hola, <span id="user-name"></span> | <button id="logout" class="btn btn-link">Cerrar</button></div>
+        <button id="view-cart" class="btn btn-success">Carrito (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="row">
+      <aside class="col-12 col-md-3 mb-3">
+        <div class="sidebar p-3">
+          <h5>Categorías</h5>
+          <ul id="cats" class="list-unstyled"></ul>
+        </div>
+      </aside>
+      <section id="catalog" class="col-12 col-md-9 grid row g-3"></section>
+    </div>
+  </main>
+
+  <aside id="cart-panel" class="cart hidden">
+    <h5>Carrito</h5>
+    <div id="cart-items"></div>
+    <div class="cart-summary">
+      <label><input type="radio" name="deliveryType" value="delivery" checked/> Domicilio</label>
+      <label><input type="radio" name="deliveryType" value="pickup" /> Recoger</label>
+      <div class="datetime d-flex gap-2">
+        <label>Fecha: <input id="date" type="date" class="form-control" /></label>
+        <label>Hora: <input id="time" type="time" class="form-control" /></label>
+      </div>
+      <label>Nombre: <input id="customer-name" type="text" placeholder="Tu nombre" class="form-control" /></label>
+      <label>Dirección (si aplica): <input id="customer-address" type="text" placeholder="Dirección para domicilio" class="form-control" /></label>
+      <label>Método de pago:
+        <select id="payment-method" class="form-select">
+          <option value="nequi">Nequi</option>
+          <option value="daviplata">Daviplata</option>
+          <option value="tarjeta">Tarjeta</option>
+          <option value="efectivo">Efectivo</option>
+        </select>
+      </label>
+      <div>Total: $<span id="cart-total">0</span></div>
+      <div class="d-flex gap-2 mt-2">
+        <button id="checkout" class="btn btn-success">Pagar (Simulado)</button>
+        <button id="close-cart" class="btn btn-secondary">Cerrar</button>
+      </div>
+      <div id="checkout-msg" class="msg"></div>
+    </div>
+  </aside>
+
+  <template id="product-card">
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="card h-100">
+        <img class="prod-img card-img-top" alt="producto"/>
+        <div class="card-body">
+          <h5 class="prod-name card-title"></h5>
+          <p class="prod-desc card-text"></p>
+          <div class="meta text-muted"><span class="price"></span> | <span class="stock"></span></div>
+          <div class="actions d-flex gap-2 mt-2">
+            <input type="number" min="1" value="1" class="qty form-control" style="width:80px" />
+            <button class="btn btn-outline-success add">Añadir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- Toast container -->
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1055">
+    <div id="toast-container"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="auth.js"></script>
+  <script src="app_v3.js"></script>
+</body>
+</html>
